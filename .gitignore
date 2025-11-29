@@ -1,0 +1,124 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media
+/static
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Node (if using npm/yarn in frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# IDE cache
+.cache/
+*.cache
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Lock files (optional - uncomment if you want to include these in git)
+# Pipfile.lock
+# poetry.lock
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Django migrations (optional - uncomment if you want to ignore migrations)
+# */migrations/
+
+# Celery
+celerybeat-schedule
+
+# Documentation
+docs/_build/
+site/
+
+# Backup files
+*.bak
+*.backup
+
+# OS-specific files
+._*
+.AppleDouble
+.LSOverride
+
+# Windows shortcuts
+*.lnk
+
+# MacOS
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+.directory

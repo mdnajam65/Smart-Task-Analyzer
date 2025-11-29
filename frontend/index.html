@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Analyzer - Smart Task Prioritization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Task Analyzer</h1>
+            <p class="subtitle">Intelligent task prioritization with advanced sorting strategies</p>
+        </header>
+
+        <main>
+            <!-- Task Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2>📝 Add Tasks</h2>
+                    <div class="input-toggle">
+                        <button class="toggle-btn active" data-mode="single">Single Task</button>
+                        <button class="toggle-btn" data-mode="bulk">Bulk Import</button>
+                    </div>
+                </div>
+
+                <!-- Single Task Form -->
+                <form id="taskForm" class="input-mode active">
+                    <div class="form-group">
+                        <label for="title">Task Title <span class="required">*</span></label>
+                        <input type="text" id="title" required placeholder="e.g., Complete project documentation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" placeholder="Provide details about the task..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="priority">Priority Level <span class="required">*</span></label>
+                            <select id="priority" required>
+                                <option value="">Select priority...</option>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="importance">Importance (1-10) <span class="required">*</span></label>
+                            <input type="number" id="importance" min="1" max="10" required placeholder="Rate importance">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="estimatedHours">Estimated Hours <span class="required">*</span></label>
+                            <input type="number" id="estimatedHours" min="0.1" step="0.1" required placeholder="Hours needed">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="datetime-local" id="dueDate">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">➕ Add Task</button>
+                </form>
+
+                <!-- Bulk Import Form -->
+                <div id="bulkForm" class="input-mode">
+                    <div class="form-group">
+                        <label for="jsonInput">Paste JSON Array of Tasks</label>
+                        <textarea id="jsonInput" placeholder='[{"title":"Task 1","description":"...","priority":"high","importance":8,"estimatedHours":4,"dueDate":"2025-12-31T23:59"}]' class="json-textarea"></textarea>
+                        <p class="help-text">📋 Paste a JSON array with task objects. Required fields: title, priority, importance, estimatedHours</p>
+                    </div>
+                    <button type="button" id="bulkImportBtn" class="btn btn-primary">📥 Import Tasks</button>
+                </div>
+            </section>
+
+            <!-- Sorting Strategy Section -->
+            <section class="strategy-section">
+                <div class="section-header">
+                    <h2>⚡ Sorting Strategy</h2>
+                    <p class="strategy-subtitle">Choose how to prioritize your tasks</p>
+                </div>
+                <div class="strategy-grid">
+                    <button class="strategy-btn active" data-strategy="smart-balance" title="Balance all factors for optimal results">
+                        <span class="strategy-icon">⚖️</span>
+                        <span class="strategy-name">Smart Balance</span>
+                        <span class="strategy-desc">Balanced algorithm</span>
+                    </button>
+                    <button class="strategy-btn" data-strategy="fastest-wins" title="Complete easy tasks first">
+                        <span class="strategy-icon">🚀</span>
+                        <span class="strategy-name">Fastest Wins</span>
+                        <span class="strategy-desc">Low effort first</span>
+                    </button>
+                    <button class="strategy-btn" data-strategy="high-impact" title="Focus on important tasks">
+                        <span class="strategy-icon">💎</span>
+                        <span class="strategy-name">High Impact</span>
+                        <span class="strategy-desc">Importance first</span>
+                    </button>
+                    <button class="strategy-btn" data-strategy="deadline-driven" title="Meet your deadlines">
+                        <span class="strategy-icon">⏰</span>
+                        <span class="strategy-name">Deadline Driven</span>
+                        <span class="strategy-desc">Urgency first</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="section-header">
+                    <h2>📊 Statistics</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Tasks</h3>
+                        <p id="totalTasks" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg Importance</h3>
+                        <p id="avgImportance" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Hours</h3>
+                        <p id="totalHours" class="stat-value">0h</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>High Priority</h3>
+                        <p id="highPriorityCount" class="stat-value">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Output Section -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2>📋 Prioritized Tasks</h2>
+                    <div class="output-controls">
+                        <button id="analyzBtn" class="btn btn-primary btn-analyze">🔍 Analyze & Sort Tasks</button>
+                        <button id="clearAllBtn" class="btn btn-danger">🗑️ Clear All</button>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="search" id="searchInput" placeholder="🔎 Search tasks...">
+                    <select id="priorityFilter">
+                        <option value="">All Priorities</option>
+                        <option value="low">🟢 Low</option>
+                        <option value="medium">🟡 Medium</option>
+                        <option value="high">🔴 High</option>
+                    </select>
+                </div>
+
+                <div id="tasksList" class="tasks-list">
+                    <p class="empty-message">👋 No tasks yet. Add some tasks to get started!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Loader stamp to help ensure the latest script is fetched
+        console.debug('Loading frontend script (cache-busted)');
+    </script>
+    <script src="script.js?v=20251129"></script>
+</body>
+</html>
